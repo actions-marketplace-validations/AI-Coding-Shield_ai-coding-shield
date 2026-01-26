@@ -1,10 +1,14 @@
-# 🛡️ AI Dev Shield
+<p align="center">
+  <img src="assets/logo.png" width="200" alt="AI Coding Shield Logo">
+</p>
 
-Security auditing tool for AI development workflows, skills, and MCPs.
+# 🛡️ AI Coding Shield
+
+Security auditing tool for AI development workflows, rules, skills, and MCPs.
 
 ## What is this?
 
-As AI-assisted development tools become more prevalent, we're increasingly relying on third-party **Workflows**, **Skills**, **Rules**, and **MCPs** (Model Context Protocol servers) that can execute arbitrary code on our systems. **AI Dev Shield** helps you identify potential security risks before they become problems.
+As AI-assisted development tools become more prevalent, we're increasingly relying on third-party **Workflows**, **Skills**, **Rules**, and **MCPs** (Model Context Protocol servers) that can execute arbitrary code on our systems. **AI Coding Shield** helps you identify potential security risks before they become problems.
 
 ## ✨ Features
 
@@ -94,7 +98,7 @@ ai-coding-shield audit .agent/ --ci-mode --fail-on critical
 
 ## Threat Categories
 
-AI Dev Shield detects threats across 6 categories:
+AI Coding Shield detects threats across 6 categories:
 
 1. **Command Injection** (MITRE T1059, CWE-78)
    - Remote code execution via pipe to shell
@@ -284,7 +288,21 @@ MIT License - see LICENSE file for details
 
 ## ❤️ Support the Project
 
-If you find AI Dev Shield useful and are interested in sponsoring the project, please reach out to me on X (Twitter) at **[@Kenzilab](https://x.com/Kenzilab)**.
+If you find **AI Coding Shield** useful and are interested in supporting its development, please consider sponsoring us! Your support helps us maintain the threat catalog and build a safer AI ecosystem.
+
+<p align="center">
+  <a href="https://github.com/sponsors/AI-Coding-Shield">
+    <img src="https://img.shields.io/github/sponsors/AI-Coding-Shield?style=for-the-badge&color=EA4AAA" alt="Sponsor Count">
+  </a>
+</p>
+
+### Our Current Sponsors
+
+<p align="center">
+  <a href="https://github.com/sponsors/AI-Coding-Shield">
+    <img src="https://github.com/sponsors/AI-Coding-Shield/sponsors.svg" width="600" alt="Sponsor Avatars">
+  </a>
+</p>
 
 You can also ⭐ star the repository to show your support!
 
