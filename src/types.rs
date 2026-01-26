@@ -9,6 +9,7 @@ pub enum ArtifactType {
     McpInfo,
     Rule,
     Mcp,
+    Script,
 }
 
 /// A scanned artifact (workflow, skill, etc.)

@@ -13,7 +13,7 @@ use crate::analyzer::Analyzer;
 use crate::reporter::Reporter;
 
 #[derive(Parser)]
-#[command(name = "ai-dev-shield")]
+#[command(name = "ai-coding-shield")]
 #[command(author, version, about, long_about = None)]
 #[command(about = "Security auditing tool for AI development workflows, skills, and MCPs")]
 struct Cli {
@@ -48,6 +48,10 @@ enum Commands {
         /// Fail on severity level (low, medium, high, critical)
         #[arg(long, default_value = "critical")]
         fail_on: String,
+
+        /// Show safe files in the report
+        #[arg(long, default_value_t = false)]
+        show_safe: bool,
     },
 
     /// Update threat catalog from public sources
@@ -122,8 +126,9 @@ async fn main() -> anyhow::Result<()> {
             output,
             ci_mode,
             fail_on,
+            show_safe,
         } => {
-            println!("{}", "🛡️  AI Dev Shield - Security Audit".bold().cyan());
+            println!("{}", "🛡️  AI Coding Shield - Security Audit".bold().cyan());
             println!("{}", "━".repeat(50).cyan());
             println!();
 
@@ -143,7 +148,7 @@ async fn main() -> anyhow::Result<()> {
             let results = analyzer.analyze(&artifacts).await?;
 
             // Generate report
-            let reporter = Reporter::new(format.as_str());
+            let reporter = Reporter::new(format.as_str(), show_safe);
             reporter.report(&results, output.as_deref())?;
 
             // CI mode: exit with error if risks above threshold

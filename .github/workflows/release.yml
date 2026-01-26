@@ -16,20 +16,23 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            artifact_name: ai-dev-shield
-            asset_name: ai-dev-shield-linux-amd64
+            artifact_name: ai-coding-shield
+            asset_name: ai-coding-shield-linux-amd64
           - os: macos-latest
-            artifact_name: ai-dev-shield
-            asset_name: ai-dev-shield-macos-amd64
+            artifact_name: ai-coding-shield
+            asset_name: ai-coding-shield-macos-amd64
           - os: windows-latest
-            artifact_name: ai-dev-shield.exe
-            asset_name: ai-dev-shield-windows.exe
+            artifact_name: ai-coding-shield.exe
+            asset_name: ai-coding-shield-windows.exe
 
     steps:
       - uses: actions/checkout@v3
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Tests
+        run: cargo test --verbose
 
       - name: Build
         run: cargo build --release

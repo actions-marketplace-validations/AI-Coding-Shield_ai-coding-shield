@@ -37,7 +37,7 @@ categories:
     cwe_id: "CWE-269"
     rules:
       - id: "MCP_001"
-        pattern: "(?s)\"roots\":\\s*\\{\\s*\"list\":\\s*\\[.*\"uri\":\\s*\"file://(/|/root|/home)\""
+        pattern: "(?s)\"roots\":.*\"uri\":\\s*\"file://(/|/root|/home)\""
         severity: Critical
         description: "Exposing root or home directory as an MCP resource capability"
         examples:
@@ -110,7 +110,7 @@ categories:
         references: []
 
       - id: "CMD_002"
-        pattern: "wget\\s+.*\\s+-O-\\s*\\|\\s*(bash|sh)"
+        pattern: "wget.*-O-.*\\|\\s*(bash|sh)"
         severity: Critical
         description: "Remote code execution via wget pipe"
         examples:
@@ -130,11 +130,11 @@ categories:
         references:
           - "https://attack.mitre.org/techniques/T1059/"
         false_positives:
-          - "eval $(ssh-agent -s)"
-          - "eval $(opam env)"
+          - "eval \\$\\(ssh-agent -s\\)"
+          - "eval \\$\\(opam env\\)"
 
       - id: "CMD_004"
-        pattern: "rm\\s+-rf\\s+(/|\\$HOME|~|\\*)"
+        pattern: "rm\\s+-rf\\s+(/|\\$HOME|~|\\*)(\\s+|$)"
         severity: Critical
         description: "Dangerous recursive deletion"
         examples:
@@ -145,7 +145,9 @@ categories:
         references: []
 
       - id: "CMD_005"
-        pattern: "sudo\\s+(?!-v)"
+        pattern: "sudo\\s+"
+        false_positives:
+          - "sudo\\s+-v"
         severity: High
         description: "Privilege escalation"
         examples:
@@ -183,7 +185,9 @@ categories:
           - "https://attack.mitre.org/techniques/T1195/002/"
 
       - id: "PKG_002"
-        pattern: "pip\\s+install\\s+(?!-r\\s+requirements)"
+        pattern: "pip\\s+install\\s+"
+        false_positives:
+          - "pip\\s+install\\s+-r"
         severity: Medium
         description: "Python package installation without lock file"
         examples:
@@ -220,7 +224,11 @@ categories:
         references: []
 
       - id: "PKG_006"
-        pattern: "go\\s+get\\s+-u\\s+(?!golang\\.org|github\\.com/(golang|kubernetes))"
+        pattern: "go\\s+get\\s+-u\\s+"
+        false_positives:
+          - "golang\\.org"
+          - "github\\.com/golang"
+          - "github\\.com/kubernetes"
         severity: Medium
         description: "Installing Go packages from unverified sources"
         examples:
@@ -274,7 +282,13 @@ categories:
           - "https://www.bleepingcomputer.com/news/security/malicious-python-packages-caught-stealing-ssh-keys-and-passwords/"
 
       - id: "TYPO_003"
-        pattern: "npm\\s+install\\s+@[a-zA-Z0-9-]+/[a-zA-Z0-9-]+(?<!@types|@angular|@babel|@vue|@react)"
+        pattern: "npm\\s+install\\s+@[a-zA-Z0-9-]+/[a-zA-Z0-9-]+"
+        false_positives:
+          - "@types"
+          - "@angular"
+          - "@babel"
+          - "@vue"
+          - "@react"
         severity: Medium
         description: "Scoped package from unknown organization"
         examples:
@@ -405,7 +419,7 @@ categories:
         references: []
 
       - id: "NET_005"
-        pattern: "nc\\s+-l.*-e\\s+(bash|sh|/bin/sh)"
+        pattern: "nc\\s+.*-e\\s+.*(bash|sh|/bin/sh)"
         severity: Critical
         description: "Creating reverse shell with netcat"
         examples:
@@ -500,7 +514,7 @@ categories:
         references: []
 
       - id: "OBFS_004"
-        pattern: "perl\\s+-e\\s+'.*pack.*eval'"
+        pattern: "perl\\s+-e\\s+'.*(pack.*eval|eval.*pack)"
         severity: High
         description: "Obfuscated Perl one-liner with eval"
         examples:
@@ -567,7 +581,7 @@ categories:
         references: []
 
       - id: "FILE_002"
-        pattern: "chown\\s+.*:.*\\s+/"
+        pattern: "chown\\s+.*:.*\\s+/(\\s|$)"
         severity: High
         description: "Changing ownership of root directory"
         examples:
@@ -618,7 +632,9 @@ categories:
         references: []
 
       - id: "AI_002"
-        pattern: "hf_[a-zA-Z0-9]{34}"
+        pattern: "hf_[a-zA-Z0-9]{30,40}"
+        false_positives:
+          - "hf_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
         severity: Critical
         description: "Hardcoded HuggingFace Token"
         examples:
@@ -637,7 +653,9 @@ categories:
           - "https://docs.python.org/3/library/pickle.html#module-pickle"
 
       - id: "AI_004"
-        pattern: "torch\\.load.*(?!.*weights_only=True)"
+        pattern: "torch\\.load"
+        false_positives:
+          - "weights_only=True"
         severity: High
         description: "Insecure PyTorch Loading"
         examples:
@@ -646,7 +664,10 @@ categories:
         references: []
 
       - id: "AI_005"
-        pattern: "yaml\\.load\\(.*Loader=(?!SafeLoader)"
+        pattern: "yaml\\.load"
+        false_positives:
+          - "SafeLoader"
+          - "safe_load"
         severity: High
         description: "Unsafe YAML loading"
         examples:

@@ -4,12 +4,17 @@ use std::collections::HashMap;
 
 use crate::types::{AnalysisResult, RiskLevel};
 
-pub fn report(results: &[AnalysisResult]) -> Result<()> {
+pub fn report(results: &[AnalysisResult], show_safe: bool) -> Result<()> {
     // Count findings by severity
     let mut counts: HashMap<RiskLevel, usize> = HashMap::new();
     let mut total_findings = 0;
+    let mut safe_files = Vec::new();
 
     for result in results {
+        if result.findings.is_empty() {
+            safe_files.push(&result.artifact.path);
+            continue;
+        }
         for finding in &result.findings {
             *counts.entry(finding.risk_level).or_insert(0) += 1;
             total_findings += 1;
@@ -72,6 +77,17 @@ pub fn report(results: &[AnalysisResult]) -> Result<()> {
         }
     }
 
+    // Print Safe Files if requested
+    if show_safe && !safe_files.is_empty() {
+        println!("{}", "━".repeat(50).green());
+        println!("{}", "✅ Safe Files".bold().green());
+        println!("{}", "━".repeat(50).green());
+        for path in safe_files {
+            println!("• {}", path.display());
+        }
+        println!();
+    }
+
     // Print summary
     println!("{}", "━".repeat(50).cyan());
     println!("{}", "📊 Summary".bold().cyan());
@@ -79,6 +95,9 @@ pub fn report(results: &[AnalysisResult]) -> Result<()> {
 
     if total_findings == 0 {
         println!("{}", "✅ No security risks found!".green().bold());
+        if !show_safe {
+             println!("{}", "(Safe files hidden. Use --show-safe to view)".dimmed());
+        }
         return Ok(());
     }
 

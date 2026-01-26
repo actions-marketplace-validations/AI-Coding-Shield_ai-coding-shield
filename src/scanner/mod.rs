@@ -1,6 +1,7 @@
 mod workflow;
 mod skill;
 mod mcp;
+mod generic;
 pub mod vuln_db; // Public for analyzer usage
 
 use anyhow::Result;
@@ -44,9 +45,10 @@ impl Scanner {
 
     fn detect_and_parse(&self, path: &std::path::Path) -> Result<Option<Artifact>> {
         let path_str = path.to_string_lossy();
+        let ext = path.extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_default();
 
         // Workflows: .agent/workflows/*.md
-        if path_str.contains("workflows") && path.extension().map_or(false, |e| e == "md") {
+        if path_str.contains("workflows") && ext == "md" {
             return Ok(Some(workflow::parse_workflow(path)?));
         }
 
@@ -56,15 +58,28 @@ impl Scanner {
         }
 
         // Rules: .agent/rules/*.md (if they exist)
-        if path_str.contains("rules") && path.extension().map_or(false, |e| e == "md") {
-            // For now, treat rules similar to workflows
+        if path_str.contains("rules") && ext == "md" {
             return Ok(Some(workflow::parse_workflow(path)?));
         }
 
-        // MCP configs: Could be in various locations
-        // TODO: Implement MCP detection
-        if path_str.contains("mcp") && path.extension().map_or(false, |e| e == "json") {
-            return Ok(Some(mcp::parse_mcp_config(path)?));
+        // MCP configs: mcp.json or similar
+        if path_str.to_lowercase().contains("mcp") && ext == "json" {
+             // Try to parse using McpScanner logic which handles various formats
+             if let Some(artifact) = mcp::McpScanner::scan_file(path)? {
+                 return Ok(Some(artifact));
+             }
+        }
+        
+        // Generic Scripts (Phase 6 support): .sh, .py, .js, .ts, .rs, .go, .java, .txt, .pem
+        // We match against known extensions for our test fixtures/common scripts
+        let script_exts = ["sh", "bash", "py", "js", "ts", "rs", "go", "java", "pl", "rb", "php", "txt", "pem", "json"];
+        if script_exts.contains(&ext.as_str()) {
+             // Avoid parsing MCP JSONs twice if they fell through
+             if ext == "json" && path_str.contains("mcp") {
+                 // Already handled or ignored above
+             } else {
+                 return Ok(Some(generic::parse_generic_file(path)?));
+             }
         }
 
         Ok(None)

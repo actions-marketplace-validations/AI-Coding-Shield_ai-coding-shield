@@ -34,13 +34,7 @@ impl McpScanner {
     }
 }
 
-pub fn parse_mcp_config(path: &Path) -> Result<Artifact> {
-    if let Some(artifact) = McpScanner::scan_file(path)? {
-        Ok(artifact)
-    } else {
-            Err(anyhow::anyhow!("Not an MCP config"))
-    }
-}
+// McpScanner is now used directly via scan_file
 
 impl McpScanner {
     pub fn scan_file(path: &Path) -> Result<Option<Artifact>> {
@@ -89,11 +83,25 @@ impl McpScanner {
                         if let Some(args_arr) = args {
                             for arg in args_arr {
                                 if let Some(s) = arg.as_str() {
-                                    // npx -y @pkg
-                                    if s.starts_with("@") || s.contains("/") {
-                                        if !s.starts_with("-") {
-                                            package = s.to_string();
-                                            break;
+                                    // Sub-case 2.1: Package reference (npx -y @pkg)
+                                    if (s.starts_with("@") || s.contains("/")) && !s.starts_with("-") && !Path::new(s).exists() {
+                                        package = s.to_string();
+                                    }
+
+                                    // Sub-case 2.2: Local Script Reference
+                                    // Try to resolve argument as a file path relative to the config file
+                                    if let Some(parent) = path.parent() {
+                                        let potential_script = parent.join(s);
+                                        if potential_script.exists() && potential_script.is_file() {
+                                            // Read script content
+                                            if let Ok(script_content) = fs::read_to_string(&potential_script) {
+                                                analysis_notes.push_str(&format!("\n\n# Referenced Script: {}\n", s));
+                                                analysis_notes.push_str(&script_content);
+                                                analysis_notes.push_str("\n\n");
+                                                
+                                                // If it's a python script, we might mark it as unverified unless we trust the author (ourselves?)
+                                                // For now, local scripts imply "Local/Custom" source.
+                                            }
                                         }
                                     }
                                 }

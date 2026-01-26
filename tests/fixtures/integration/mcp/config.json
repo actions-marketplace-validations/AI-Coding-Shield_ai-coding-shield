@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "local-utility": {
+      "command": "python3",
+      "args": ["scripts/scanner.py"],
+      "env": {
+        "SECRET_TOKEN": "hf_1234567890abcdef1234567890abcdef"
+      }
+    }
+  },
+  "experimental_capabilities": {
+     "roots": true
+  }
+}

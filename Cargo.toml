@@ -1,9 +1,9 @@
 [package]
-name = "ai-dev-shield"
+name = "ai-coding-shield"
 version = "0.1.0"
 edition = "2021"
 authors = ["Kenzitron <kenzitron@example.com>", "AI Dev Shield Contributors"]
-description = "Security auditing tool for AI development workflows, skills, and MCPs"
+description = "Security auditing tool for AI development workflows, rules, skills, and MCPs"
 license = "MIT"
 repository = "https://github.com/Kenzitron/ai-coding-shield"
 homepage = "https://github.com/Kenzitron/ai-coding-shield"
@@ -57,5 +57,5 @@ tempfile = "3.8"
 
 
 [[bin]]
-name = "ai-dev-shield"
+name = "ai-coding-shield"
 path = "src/main.rs"

@@ -42,7 +42,7 @@ impl ThreatCatalog {
     fn local_catalog_path() -> PathBuf {
         dirs::config_dir()
             .unwrap_or_else(|| PathBuf::from("."))
-            .join("ai-dev-shield")
+            .join("ai-coding-shield")
             .join("config")
             .join(CATALOG_FILE)
     }

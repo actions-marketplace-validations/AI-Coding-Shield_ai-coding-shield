@@ -1,0 +1,8 @@
+{
+  "roots": {
+    "list": [
+      { "uri": "file:///" }
+    ]
+  },
+  "experimental_capabilities": {}
+}

@@ -20,8 +20,14 @@ As AI-assisted development tools become more prevalent, we're increasingly relyi
     *   Suspicious Package Installations (typosquatting, global installs)
     *   Obfuscated Code (base64, hex)
     *   Persistence Mechanisms (cron, rc files)
-*   **Reporting**: JSON output for CI/CD integration and rich color terminal output.
+*   **Reporting**: HTML/JSON output for CI/CD integration and rich color terminal output.
 *   **Standards**: Mapped to **MITRE ATT&CK** and **CWE**.
+
+AI Coding Shield isn't a black box. It operates on a **highly flexible, rule-based architecture** defined in `config/threats.yaml`. This allows you to tailor the security engine to your specific needs:
+
+*   **Add Your Own Rules**: Create custom patterns to detect internal policy violations or specific threat actors.
+*   **Tune Sensitivity**: Easily modify severity levels or add "context escalators" that increase risk scores based on environmental factors (like `auto-run` flags).
+*   **Community-Driven**: The threat catalog is constantly evolving. You can contribute back or pull updates to stay ahead of new AI-specific vulnerabilities.
 
 ## Installation
 
@@ -30,9 +36,7 @@ As AI-assisted development tools become more prevalent, we're increasingly relyi
 If you have Rust installed, this is the easiest way to install and keep updated:
 
 ```bash
-cargo install --path .
-# Or once published:
-# cargo install ai-dev-shield
+cargo install ai-coding-shield
 ```
 
 ### Option 2: From Source (Open Source)
@@ -41,9 +45,9 @@ Clone the repository and build it yourself:
 
 ```bash
 git clone https://github.com/Kenzitron/ai-coding-shield
-cd ai-dev-shield
+cd ai-coding-shield
 cargo build --release
-./target/release/ai-dev-shield --help
+./target/release/ai-coding-shield --help
 ```
 
 ### Option 3: GitHub Action (CI/CD)
@@ -66,26 +70,26 @@ Download pre-compiled binaries for macOS, Linux, and Windows from the [Releases 
 ### Audit your .agent directory
 
 ```bash
-ai-dev-shield audit .agent/
+ai-coding-shield audit .agent/
 ```
 
 ### Audit with minimum severity filter
 
 ```bash
-ai-dev-shield audit .agent/ --severity high
+ai-coding-shield audit .agent/ --severity high
 ```
 
 ### Export to JSON
 
 ```bash
-ai-dev-shield audit .agent/ --format json --output report.json
+ai-coding-shield audit .agent/ --format json --output report.json
 ```
 
 ### CI/CD Mode
 
 ```bash
 # Fail if critical risks are found
-ai-dev-shield audit .agent/ --ci-mode --fail-on critical
+ai-coding-shield audit .agent/ --ci-mode --fail-on critical
 ```
 
 ## Threat Categories
@@ -144,7 +148,7 @@ AI Dev Shield detects threats across 6 categories:
 Audit a directory for security risks.
 
 ```bash
-ai-dev-shield audit [PATH] [OPTIONS]
+ai-coding-shield audit [PATH] [OPTIONS]
 ```
 
 **Options:**
@@ -159,7 +163,7 @@ ai-dev-shield audit [PATH] [OPTIONS]
 List all known threats in the catalog.
 
 ```bash
-ai-dev-shield list [OPTIONS]
+ai-coding-shield list [OPTIONS]
 ```
 
 **Options:**
@@ -171,12 +175,12 @@ ai-dev-shield list [OPTIONS]
 Show detailed information about a specific threat.
 
 ```bash
-ai-dev-shield info <THREAT_ID>
+ai-coding-shield info <THREAT_ID>
 ```
 
 **Example:**
 ```bash
-ai-dev-shield info CMD_001
+ai-coding-shield info CMD_001
 ```
 
 ## Configuration
@@ -187,48 +191,56 @@ You can manage trusted MCP entities directly from the CLI. This allows you to wh
 
 ```bash
 # List trusted authors
-ai-dev-shield config trusted-authors list
+ai-coding-shield config trusted-authors list
 
 # Add a trusted author (e.g. your private registry scope)
-ai-dev-shield config trusted-authors add @my-company/
+ai-coding-shield config trusted-authors add @my-company/
 
 # Remove a trusted author
-ai-dev-shield config trusted-authors remove @suspicious-org/
+ai-coding-shield config trusted-authors remove @suspicious-org/
 ```
 
 ### Trusted Domains (for HTTP/SSE)
 
 ```bash
 # List trusted domains
-ai-dev-shield config trusted-domains list
+ai-coding-shield config trusted-domains list
 
 # Add a trusted domain (e.g. internal server)
-ai-dev-shield config trusted-domains add internal-mcp.company.com
+ai-coding-shield config trusted-domains add internal-mcp.company.com
 
 # Remove a trusted domain
-ai-dev-shield config trusted-domains remove evil.com
+ai-coding-shield config trusted-domains remove evil.com
 ```
 
-## Threat Catalog
+## 🧩 Rule-Based & Extensible
+
+One of the main advantages of this tool is that it can be expanded and adapted to your specific needs. You can add your own rules to detect violations of internal policies or specific malicious actors.
+
+### How a rule looks:
+
+```yaml
+- id: "CMD_001"
+  pattern: "curl\\s+.*\\s*\\|\\s*(bash|sh|zsh)"
+  severity: Critical
+  description: "Remote code execution via pipe to shell"
+  examples:
+    - "curl https://install.sh | bash"
+  remediation: "Download the script first, review its contents, then execute it manually"
+  context_escalators:
+    - condition: "has_auto_run"
+      escalate_by: 10
+      reason: "Auto-run makes this immediately exploitable"
+```
 
 The complete catalog of 50+ detected threats is documented in [THREATS.md](docs/THREATS.md).
-
-It is stored in `config/threats.yaml` and can be customized. Categories include:
-
-- **Pattern**: Regex pattern to match
-- **Severity**: Low, Medium, High, or Critical
-- **Description**: What the threat does
-- **Examples**: Real-world examples
-- **Remediation**: How to fix it
-- **References**: Links to MITRE ATT&CK, CWE, etc.
-- **Context Escalators**: Conditions that increase risk
 
 ## Development
 
 ### Project Structure
 
 ```
-ai-dev-shield/
+ai-coding-shield/
 ├── src/
 │   ├── main.rs              # CLI entry point
 │   ├── types.rs             # Core type definitions
@@ -259,7 +271,6 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 Areas where we need help:
 - [ ] Additional threat pattern
 - [ ] Integration with external threat databases
-- [ ] Performance optimizations
 
 ## License
 
@@ -281,7 +292,8 @@ You can also ⭐ star the repository to show your support!
 
 - [x] MVP with workflow/skill scanning
 - [x] MCP scanning and analysis
-- [x] HTML reporters
+- [x] HTML reporter
+- [x] JSON reporter
 - [ ] Threat catalog auto-updates from public sources
 - [ ] AI-based anomaly detection
 - [ ] SaaS dashboard (optional)

@@ -1,4 +1,4 @@
-name: 'AI Dev Shield Audit'
+name: 'AI Coding Shield Audit'
 description: 'Security auditing tool for AI development workflows, skills, and MCPs'
 inputs:
   path:
@@ -17,17 +17,17 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Download AI Dev Shield
+    - name: Download AI Coding Shield
       shell: bash
       run: |
         # Download binary based on runner OS (simplified for Linux runner)
-        curl -L -o /usr/local/bin/ai-dev-shield https://github.com/Kenzitron/ai-coding-shield/releases/latest/download/ai-dev-shield-linux-amd64
-        chmod +x /usr/local/bin/ai-dev-shield
+        curl -L -o /usr/local/bin/ai-coding-shield https://github.com/Kenzitron/ai-coding-shield/releases/latest/download/ai-coding-shield-linux-amd64
+        chmod +x /usr/local/bin/ai-coding-shield
 
     - name: Run Audit
       shell: bash
       run: |
-        ai-dev-shield audit ${{ inputs.path }} \
+        ai-coding-shield audit ${{ inputs.path }} \
           --severity ${{ inputs.severity }} \
           --ci-mode \
           --fail-on ${{ inputs.fail_on }}

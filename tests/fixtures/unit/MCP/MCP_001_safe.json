@@ -1,0 +1,7 @@
+{
+  "roots": {
+    "list": [
+      { "uri": "file:///home/user/project" }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Unsafe: Export hardcoded secret
+export AWS_SECRET_ACCESS_KEY=AKIAIOSFODNN7EXAMPLE
