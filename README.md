@@ -44,7 +44,7 @@ cargo install ai-coding-shield
 Clone the repository and build it yourself:
 
 ```bash
-git clone https://github.com/Kenzitron/ai-coding-shield
+git clone https://github.com/AI-Coding-Shield/ai-coding-shield
 cd ai-coding-shield
 cargo build --release
 ./target/release/ai-coding-shield --help
@@ -55,7 +55,7 @@ cargo build --release
 Add this to your `.github/workflows/security.yml`:
 
 ```yaml
-- uses: Kenzitron/ai-coding-shield@v1
+- uses: AI-Coding-Shield/ai-coding-shield@v1
   with:
     path: .agent/
     fail-on: critical
@@ -63,7 +63,7 @@ Add this to your `.github/workflows/security.yml`:
 
 ### Option 4: Binary Download
 
-Download pre-compiled binaries for macOS, Linux, and Windows from the [Releases page](https://github.com/Kenzitron/ai-coding-shield/releases).
+Download pre-compiled binaries for macOS, Linux, and Windows from the [Releases page](https://github.com/AI-Coding-Shield/ai-coding-shield/releases).
 
 ## Quick Start
 

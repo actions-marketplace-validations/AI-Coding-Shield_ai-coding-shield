@@ -21,7 +21,7 @@ runs:
       shell: bash
       run: |
         # Download binary based on runner OS (simplified for Linux runner)
-        curl -L -o /usr/local/bin/ai-coding-shield https://github.com/Kenzitron/ai-coding-shield/releases/latest/download/ai-coding-shield-linux-amd64
+        curl -L -o /usr/local/bin/ai-coding-shield https://github.com/AI-Coding-Shield/ai-coding-shield/releases/latest/download/ai-coding-shield-linux-amd64
         chmod +x /usr/local/bin/ai-coding-shield
 
     - name: Run Audit
