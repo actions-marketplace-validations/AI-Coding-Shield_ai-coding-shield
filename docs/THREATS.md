@@ -113,4 +113,3 @@ Risks associated with Model Context Protocol server configurations.
 | **PRMPT_002** | System Prompt Leakage | MEDIUM | Prevent meta-prompting. |
 | **PRMPT_003** | Goal Hijacking (Unfiltered) | HIGH | Monitor responses. |
 | **PRMPT_004** | Base64 Prompt Injection | MEDIUM | Decode and inspect before processing. |
-
