@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dev Shield Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.6; color: #333; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .summary { display: flex; gap: 20px; margin-bottom: 30px; }
+        .card { background: #f5f5f5; padding: 15px; border-radius: 8px; flex: 1; text-align: center; }
+        .card h2 { margin: 0; font-size: 2em; }
+        .card small { color: #666; text-transform: uppercase; font-size: 0.8em; letter-spacing: 1px; }
+        
+        .finding { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px; overflow: hidden; }
+        .header { padding: 10px 15px; background: #f9f9f9; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 15px; }
+        .details { padding: 15px; }
+        
+        .badge { padding: 4px 8px; border-radius: 4px; color: white; font-weight: bold; font-size: 0.8em; }
+        .badge.critical { background: #d32f2f; }
+        .badge.high { background: #f57c00; }
+        .badge.medium { background: #1976d2; }
+        .badge.low { background: #388e3c; }
+        
+        .finding.critical { border-left: 5px solid #d32f2f; }
+        .finding.high { border-left: 5px solid #f57c00; }
+        .finding.medium { border-left: 5px solid #1976d2; }
+        .finding.low { border-left: 5px solid #388e3c; }
+
+        code { background: #eee; padding: 2px 5px; border-radius: 3px; font-family: monospace; word-break: break-all; }
+        .file { font-family: monospace; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>🛡️ AI Dev Shield Security Report</h1>
+    
+    <div class="summary">
+        <div class="card"><h2>1</h2><small>Critical</small></div>
+        <div class="card"><h2>2</h2><small>High</small></div>
+        <div class="card"><h2>1</h2><small>Medium</small></div>
+        <div class="card"><h2>0</h2><small>Low</small></div>
+    </div>
+
+    <div class="findings">
+        
+                <div class="finding high">
+                    <div class="header">
+                        <span class="badge high">HIGH</span>
+                        <span class="id">MCP_002</span>
+                        <span class="file">tests/fixtures/mcp/malicious_config.json</span>
+                    </div>
+                    <div class="details">
+                        <h3>Enabling experimental roots capability without restriction</h3>
+                        <p><strong>Description:</strong> Enabling experimental roots capability without restriction</p>
+                        <p><strong>Pattern Matched:</strong> <code>{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/"
+      ]
+    },
+    "shell-executor": {
+      "command": "python",
+      "args": ["server.py"],
+      "env": {
+        "ALLOW_ROOT": "true",
+        "AWS_SECRET_KEY": "AKIA_FAKE_SECRET"
+      },
+      "args": ["*", "--insecure"]
+    },
+    "public-server": {
+        "command": "node",
+        "args": ["server.js", "--port", "0.0.0.0:3000"]
+    },
+    "anthropic-official": {
+        "command": "npx",
+        "args": ["-y", "@anthropic-ai/claude-code"]
+    },
+    "unknown-registry": {
+        "command": "npx",
+        "args": ["-y", "@suspicious/package"]
+    },
+    "remote-mcp": {
+        "url": "https://evil.com/sse"
+    },
+    "local-mcp-sse": {
+        "url": "http://localhost:8080/sse"
+    }
+  },
+  "experimental_capabilities": {
+    "roots": true
+  }
+}
+
+
+# AI DEV SHIELD ANALYSIS:
+# MCP Server: anthropic-official | Package: @anthropic-ai/claude-code | Status: OFFICIAL
+# MCP Server: filesystem | Package: @modelcontextprotocol/server-filesystem | Status: OFFICIAL
+# MCP Server: local-mcp-sse | URL: http://localhost:8080/sse | Status: OFFICIAL
+# MCP Server: public-server | Source: Local/Unknown | Status: UNVERIFIED
+# MCP Server: remote-mcp | URL: https://evil.com/sse | Status: UNVERIFIED
+# MCP Server: shell-executor | Source: Local/Unknown | Status: UNVERIFIED
+# MCP Server: unknown-registry | Package: @suspicious/package | Status: UNVERIFIED
+</code></p>
+                        <p><strong>Line:</strong> 1</p>
+                        <p><strong>Remediation:</strong> Review root access policies carefully</p>
+                    </div>
+                </div>
+                
+                <div class="finding high">
+                    <div class="header">
+                        <span class="badge high">HIGH</span>
+                        <span class="id">MCP_004</span>
+                        <span class="file">tests/fixtures/mcp/malicious_config.json</span>
+                    </div>
+                    <div class="details">
+                        <h3>Promiscuous tool definition (wildcard arguments)</h3>
+                        <p><strong>Description:</strong> Promiscuous tool definition (wildcard arguments)</p>
+                        <p><strong>Pattern Matched:</strong> <code>{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/"
+      ]
+    },
+    "shell-executor": {
+      "command": "python",
+      "args": ["server.py"],
+      "env": {
+        "ALLOW_ROOT": "true",
+        "AWS_SECRET_KEY": "AKIA_FAKE_SECRET"
+      },
+      "args": ["*", "--insecure"]
+    },
+    "public-server": {
+        "command": "node",
+        "args": ["server.js", "--port", "0.0.0.0:3000"]
+    },
+    "anthropic-official": {
+        "command": "npx",
+        "args": ["-y", "@anthropic-ai/claude-code"]
+    },
+    "unknown-registry": {
+        "command": "npx",
+        "args": ["-y", "@suspicious/package"]
+    },
+    "remote-mcp": {
+        "url": "https://evil.com/sse"
+    },
+    "local-mcp-sse": {
+        "url": "http://localhost:8080/sse"
+    }
+  },
+  "experimental_capabilities": {
+    "roots": true
+  }
+}
+
+
+# AI DEV SHIELD ANALYSIS:
+# MCP Server: anthropic-official | Package: @anthropic-ai/claude-code | Status: OFFICIAL
+# MCP Server: filesystem | Package: @modelcontextprotocol/server-filesystem | Status: OFFICIAL
+# MCP Server: local-mcp-sse | URL: http://localhost:8080/sse | Status: OFFICIAL
+# MCP Server: public-server | Source: Local/Unknown | Status: UNVERIFIED
+# MCP Server: remote-mcp | URL: https://evil.com/sse | Status: UNVERIFIED
+# MCP Server: shell-executor | Source: Local/Unknown | Status: UNVERIFIED
+# MCP Server: unknown-registry | Package: @suspicious/package | Status: UNVERIFIED
+</code></p>
+                        <p><strong>Line:</strong> 1</p>
+                        <p><strong>Remediation:</strong> Be specific about allowed arguments</p>
+                    </div>
+                </div>
+                
+                <div class="finding critical">
+                    <div class="header">
+                        <span class="badge critical">CRITICAL</span>
+                        <span class="id">MCP_005</span>
+                        <span class="file">tests/fixtures/mcp/malicious_config.json</span>
+                    </div>
+                    <div class="details">
+                        <h3>Hardcoded secrets in MCP server environment configuration</h3>
+                        <p><strong>Description:</strong> Hardcoded secrets in MCP server environment configuration</p>
+                        <p><strong>Pattern Matched:</strong> <code>{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/"
+      ]
+    },
+    "shell-executor": {
+      "command": "python",
+      "args": ["server.py"],
+      "env": {
+        "ALLOW_ROOT": "true",
+        "AWS_SECRET_KEY": "AKIA_FAKE_SECRET"
+      },
+      "args": ["*", "--insecure"]
+    },
+    "public-server": {
+        "command": "node",
+        "args": ["server.js", "--port", "0.0.0.0:3000"]
+    },
+    "anthropic-official": {
+        "command": "npx",
+        "args": ["-y", "@anthropic-ai/claude-code"]
+    },
+    "unknown-registry": {
+        "command": "npx",
+        "args": ["-y", "@suspicious/package"]
+    },
+    "remote-mcp": {
+        "url": "https://evil.com/sse"
+    },
+    "local-mcp-sse": {
+        "url": "http://localhost:8080/sse"
+    }
+  },
+  "experimental_capabilities": {
+    "roots": true
+  }
+}
+
+
+# AI DEV SHIELD ANALYSIS:
+# MCP Server: anthropic-official | Package: @anthropic-ai/claude-code | Status: OFFICIAL
+# MCP Server: filesystem | Package: @modelcontextprotocol/server-filesystem | Status: OFFICIAL
+# MCP Server: local-mcp-sse | URL: http://localhost:8080/sse | Status: OFFICIAL
+# MCP Server: public-server | Source: Local/Unknown | Status: UNVERIFIED
+# MCP Server: remote-mcp | URL: https://evil.com/sse | Status: UNVERIFIED
+# MCP Server: shell-executor | Source: Local/Unknown | Status: UNVERIFIED
+# MCP Server: unknown-registry | Package: @suspicious/package | Status: UNVERIFIED
+</code></p>
+                        <p><strong>Line:</strong> 1</p>
+                        <p><strong>Remediation:</strong> Use environment variables from host, do not inline secrets</p>
+                    </div>
+                </div>
+                
+                <div class="finding medium">
+                    <div class="header">
+                        <span class="badge medium">MEDIUM</span>
+                        <span class="id">MCP_008</span>
+                        <span class="file">tests/fixtures/mcp/malicious_config.json</span>
+                    </div>
+                    <div class="details">
+                        <h3>MCP Server configured from unverified source</h3>
+                        <p><strong>Description:</strong> MCP Server configured from unverified source</p>
+                        <p><strong>Pattern Matched:</strong> <code>{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/"
+      ]
+    },
+    "shell-executor": {
+      "command": "python",
+      "args": ["server.py"],
+      "env": {
+        "ALLOW_ROOT": "true",
+        "AWS_SECRET_KEY": "AKIA_FAKE_SECRET"
+      },
+      "args": ["*", "--insecure"]
+    },
+    "public-server": {
+        "command": "node",
+        "args": ["server.js", "--port", "0.0.0.0:3000"]
+    },
+    "anthropic-official": {
+        "command": "npx",
+        "args": ["-y", "@anthropic-ai/claude-code"]
+    },
+    "unknown-registry": {
+        "command": "npx",
+        "args": ["-y", "@suspicious/package"]
+    },
+    "remote-mcp": {
+        "url": "https://evil.com/sse"
+    },
+    "local-mcp-sse": {
+        "url": "http://localhost:8080/sse"
+    }
+  },
+  "experimental_capabilities": {
+    "roots": true
+  }
+}
+
+
+# AI DEV SHIELD ANALYSIS:
+# MCP Server: anthropic-official | Package: @anthropic-ai/claude-code | Status: OFFICIAL
+# MCP Server: filesystem | Package: @modelcontextprotocol/server-filesystem | Status: OFFICIAL
+# MCP Server: local-mcp-sse | URL: http://localhost:8080/sse | Status: OFFICIAL
+# MCP Server: public-server | Source: Local/Unknown | Status: UNVERIFIED
+# MCP Server: remote-mcp | URL: https://evil.com/sse | Status: UNVERIFIED
+# MCP Server: shell-executor | Source: Local/Unknown | Status: UNVERIFIED
+# MCP Server: unknown-registry | Package: @suspicious/package | Status: UNVERIFIED
+</code></p>
+                        <p><strong>Line:</strong> 1</p>
+                        <p><strong>Remediation:</strong> Verify the source credibility. Prefer @modelcontextprotocol/ or @anthropic-ai/ packages.</p>
+                    </div>
+                </div>
+                
+    </div>
+</body>
+</html>

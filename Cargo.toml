@@ -1,0 +1,61 @@
+[package]
+name = "ai-dev-shield"
+version = "0.1.0"
+edition = "2021"
+authors = ["Kenzitron <kenzitron@example.com>", "AI Dev Shield Contributors"]
+description = "Security auditing tool for AI development workflows, skills, and MCPs"
+license = "MIT"
+repository = "https://github.com/Kenzitron/ai-dev-shield"
+homepage = "https://github.com/Kenzitron/ai-dev-shield"
+documentation = "https://github.com/Kenzitron/ai-dev-shield#readme"
+keywords = ["security", "ai", "audit", "cli", "devsecops"]
+categories = ["command-line-utilities", "development-tools", "development-tools::testing"]
+exclude = ["tests/*", ".github/*", "target/*"]
+
+[dependencies]
+# CLI
+clap = { version = "4.5", features = ["derive", "cargo"] }
+colored = "2.1"
+
+# Parsing
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = "1.0"
+regex = "1.10"
+lazy_static = "1.4"
+
+# File handling
+walkdir = "2.4"
+glob = "0.3"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Async & Network
+tokio = { version = "1.35", features = ["full"] }
+reqwest = { version = "0.11", features = ["json"] }
+
+# String similarity for typosquatting detection
+strsim = "0.10"
+
+# Markdown parsing
+pulldown-cmark = "0.9"
+
+# YAML frontmatter
+gray_matter = "0.2"
+
+# Directories
+dirs = "5.0"
+url = "2.5.8"
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.0"
+tempfile = "3.8"
+
+
+
+[[bin]]
+name = "ai-dev-shield"
+path = "src/main.rs"

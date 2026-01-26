@@ -1,0 +1,33 @@
+name: 'AI Dev Shield Audit'
+description: 'Security auditing tool for AI development workflows, skills, and MCPs'
+inputs:
+  path:
+    description: 'Path to scan'
+    required: true
+    default: '.'
+  severity:
+    description: 'Minimum severity level (low, medium, high, critical)'
+    required: false
+    default: 'medium'
+  fail-on:
+    description: 'Fail pipeline on risk level (low, medium, high, critical)'
+    required: false
+    default: 'critical'
+
+runs:
+  using: "composite"
+  steps:
+    - name: Download AI Dev Shield
+      shell: bash
+      run: |
+        # Download binary based on runner OS (simplified for Linux runner)
+        curl -L -o /usr/local/bin/ai-dev-shield https://github.com/${{ github.repository }}/releases/latest/download/ai-dev-shield-linux-amd64
+        chmod +x /usr/local/bin/ai-dev-shield
+
+    - name: Run Audit
+      shell: bash
+      run: |
+        ai-dev-shield audit ${{ inputs.path }} \
+          --severity ${{ inputs.severity }} \
+          --ci-mode \
+          --fail-on ${{ inputs.fail_on }}
