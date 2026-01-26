@@ -1,5 +1,8 @@
 name: 'AI Coding Shield Audit'
 description: 'Security auditing tool for AI development workflows, skills, and MCPs'
+branding:
+  icon: 'shield'
+  color: 'blue'
 inputs:
   path:
     description: 'Path to scan'
