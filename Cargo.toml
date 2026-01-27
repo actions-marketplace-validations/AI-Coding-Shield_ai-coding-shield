@@ -1,8 +1,8 @@
 [package]
 name = "ai-coding-shield"
-version = "0.1.2"
+version = "1.0.0"
 edition = "2021"
-authors = ["Alejandro Sensio <alejandro@kenzilab.com>"]
+authors = ["Alejandro Asensio <alejandro@kenzilab.com>"]
 description = "Security auditing tool for AI development workflows, rules, skills, and MCPs"
 license = "GPL-3.0-only"
 repository = "https://github.com/AI-Coding-Shield/ai-coding-shield"
