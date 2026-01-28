@@ -69,6 +69,12 @@ Add this to your `.github/workflows/security.yml`:
 
 Download pre-compiled binaries for macOS, Linux, and Windows from the [Releases page](https://github.com/AI-Coding-Shield/ai-coding-shield/releases).
 
+### Option 5: Agentic Skill
+
+You can install the CLI as a skill for your AI agent. The skill includes an installation script and usage instructions.
+
+See [skill/skill.md](skill/skill.md) for details.
+
 ## Quick Start
 
 ### Audit your .agent directory
@@ -312,6 +318,8 @@ You can also ⭐ star the repository to show your support!
 - [x] MCP scanning and analysis
 - [x] HTML reporter
 - [x] JSON reporter
+- [x] Skill created for easier use
+- [x] CI/CD integration
 - [ ] Threat catalog auto-updates from public sources
 - [ ] AI-based anomaly detection
 - [ ] SaaS dashboard (optional)
